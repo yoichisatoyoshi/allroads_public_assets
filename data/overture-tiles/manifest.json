@@ -9,21 +9,7 @@
       146.0,
       46.0
     ],
-    "min_confidence": 0.0,
     "batch_size": 5000,
-    "poi_taxonomy_roots": [
-      "food_and_drink",
-      "lodging",
-      "travel_and_transportation",
-      "sports_and_recreation",
-      "lifestyle_services",
-      "cultural_and_historic",
-      "community_and_government",
-      "shopping",
-      "arts_and_entertainment",
-      "health_care",
-      "geographic_entities"
-    ],
     "road_excluded_classes": [
       "footway",
       "path",
@@ -32,11 +18,6 @@
     ]
   },
   "stats": {
-    "poi": {
-      "tile_count": 14860,
-      "entry_count": 2296120,
-      "total_bytes": 133073695
-    },
     "road": {
       "tile_count": 19802,
       "entry_count": 1553461,

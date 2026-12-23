@@ -1,16 +1,22 @@
 NOTICE
 
-This repository contains derived data from Overture Maps Foundation data.
-© Overture Maps Foundation contributors
-Licensed under CDLA Permissive 2.0:
-https://cdla.dev/permissive-2-0/
+Road tiles (data/overture-tiles/road/)
 
-This data may include information derived from OpenStreetMap.
-© OpenStreetMap contributors
-OpenStreetMap data is available under the Open Database License:
-https://www.openstreetmap.org/copyright
+© OpenStreetMap contributors, Overture Maps Foundation
 
-This repository may also include data derived from Japan National Land Numerical Information (N06-20).
-Source (MLIT):
-https://nlftp.mlit.go.jp/
-Use and redistribution are subject to the applicable National Land Numerical Information terms of use.
+Contains information from OpenStreetMap, which is made available here under the
+Open Database License (ODbL) 1.0.
+OpenStreetMap copyright and license: https://www.openstreetmap.org/copyright
+Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+Full license text: LICENSES/ODbL-1.0.txt
+
+Source: Overture Maps Foundation, Transportation theme (segment type),
+release 2026-04-15.0
+https://docs.overturemaps.org/attribution/#transportation
+
+Changes: named roads were extracted, the fields were reduced, coordinates were
+rounded to six decimal places, and the result was split into 0.05-degree tiles.
+See processing.md for details.
+
+The road tiles are a Derivative Database of OpenStreetMap data and are made
+available under the Open Database License (ODbL) 1.0.

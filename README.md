@@ -1,36 +1,53 @@
 # allroads_public_assets
 
+Processed road data used by the AllRoads iOS app, served through GitHub Pages.
+
 ## Included Data
 
-- data/overture-tiles/
-  - Processed tile data derived from Overture Maps
-  - road/ (road tiles)
-  - poi/ (POI tiles)
-  - manifest.json (generation metadata)
-- data/N06-20/
-  - N06-20_Joint.geojson (derived from Japan National Land Numerical Information)
+| Path | Content | Source | License |
+|---|---|---|---|
+| `data/overture-tiles/road/` | Road tiles (road name, class, geometry) | Overture Maps Transportation, derived from OpenStreetMap | [ODbL 1.0](LICENSES/ODbL-1.0.txt) |
+| `data/overture-tiles/manifest.json` | Generation settings and counts | — | — |
 
-## Data Source and Attribution
+## Attribution and License
 
-This repository contains derived data from Overture Maps Foundation data.
+© OpenStreetMap contributors, Overture Maps Foundation
 
-© Overture Maps Foundation contributors
-
-Licensed under CDLA Permissive 2.0:
-https://cdla.dev/permissive-2-0/
-
-This data may include information derived from OpenStreetMap.
-
-© OpenStreetMap contributors
-
-OpenStreetMap data is available under the Open Database License:
+All roads in the tiles come from OpenStreetMap, whose data is available under the Open Database License (ODbL) 1.0:
 https://www.openstreetmap.org/copyright
 
-This repository also contains data derived from Japan National Land Numerical Information (N06-20).
+The road tiles are a derivative database of that data and are made available under the same license, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+If you use or redistribute them, follow the ODbL, including its attribution and share-alike terms.
 
-Source (MLIT):
-https://nlftp.mlit.go.jp/
+See [NOTICE](NOTICE) for the full notices.
 
-Use and redistribution must follow the National Land Numerical Information terms of use.
+## Data Version
 
-See NOTICE for full attribution details.
+| Item | Value |
+|---|---|
+| Overture Maps release | `2026-04-15.0` |
+| Source data downloaded | 2026-04-29 |
+| Tiles generated | 2026-04-29T09:33:49Z |
+| Requested area | 129–146°E, 30–46°N |
+
+The area is a rectangle. It leaves out parts of Japan, such as Okinawa, and includes parts of neighboring countries.
+The data is a snapshot and may differ from current roads.
+
+## Access
+
+The base URL is `https://yoichisatoyoshi.github.io/allroads_public_assets/`, followed by a file path in this repository.
+To get the whole database free of charge, clone this repository.
+
+Tiles use a 0.05-degree grid and are named `{latIdx}_{lonIdx}.json.gz`, where `latIdx = floor(latitude / 0.05)` and `lonIdx = floor(longitude / 0.05)`.
+Each file is a gzip-compressed JSON array. Grid cells without data have no file.
+
+```sh
+curl -L https://yoichisatoyoshi.github.io/allroads_public_assets/data/overture-tiles/road/713_2795.json.gz | gunzip
+```
+
+See [processing.md](processing.md) for the fields and the processing steps.
+
+## Disclaimer
+
+The data is provided as is, without any warranty of accuracy or completeness.
+This repository and the app are not endorsed by OpenStreetMap or the Overture Maps Foundation.

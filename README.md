@@ -6,8 +6,10 @@ Processed road data used by the AllRoads iOS app, served through GitHub Pages.
 
 | Path | Content | Source | License |
 |---|---|---|---|
-| `data/overture-tiles/road/` | Road tiles (road name, class, geometry) | Overture Maps Transportation, derived from OpenStreetMap | [ODbL 1.0](LICENSES/ODbL-1.0.txt) |
-| `data/overture-tiles/manifest.json` | Generation settings and counts | — | — |
+| `data/overture-tiles/2026-12-16.0/road/` | Road tiles (road name, class, geometry), current version | Overture Maps Transportation, derived from OpenStreetMap | [ODbL 1.0](LICENSES/ODbL-1.0.txt) |
+| `data/overture-tiles/2026-12-16.0/manifest.json` | Generation settings and counts, current version | — | — |
+| `data/overture-tiles/road/` | Road tiles, previous version (release `2026-04-15.0`) | Same as above | [ODbL 1.0](LICENSES/ODbL-1.0.txt) |
+| `data/overture-tiles/manifest.json` | Generation settings and counts, previous version | — | — |
 
 ## Attribution and License
 
@@ -23,14 +25,16 @@ See [NOTICE](NOTICE) for the full notices.
 
 ## Data Version
 
-| Item | Value |
-|---|---|
-| Overture Maps release | `2026-04-15.0` |
-| Source data downloaded | 2026-04-29 |
-| Tiles generated | 2026-04-29T09:33:49Z |
-| Requested area | 129–146°E, 30–46°N |
+| Item | Current | Previous |
+|---|---|---|
+| Path | `data/overture-tiles/2026-12-16.0/` | `data/overture-tiles/road/` |
+| Overture Maps release | `2026-12-16.0` | `2026-04-15.0` |
+| Source data downloaded (UTC) | 2026-12-23 | 2026-04-29 |
+| Tiles generated | 2026-12-24T00:51:48Z | 2026-04-29T09:33:49Z |
+| Requested area | Six rectangles covering Japan (see [processing.md](processing.md)) | 129–146°E, 30–46°N |
 
-The area is a rectangle. It leaves out parts of Japan, such as Okinawa, and includes parts of neighboring countries.
+Each version has its own folder, and the tiles in a published folder are not replaced.
+The current version covers Japan, including Okinawa, Amami, Goto and Ogasawara. The previous version leaves out those islands and includes parts of neighboring countries.
 The data is a snapshot and may differ from current roads.
 
 ## Access
@@ -42,7 +46,7 @@ Tiles use a 0.05-degree grid and are named `{latIdx}_{lonIdx}.json.gz`, where `l
 Each file is a gzip-compressed JSON array. Grid cells without data have no file.
 
 ```sh
-curl -L https://yoichisatoyoshi.github.io/allroads_public_assets/data/overture-tiles/road/713_2795.json.gz | gunzip
+curl -L https://yoichisatoyoshi.github.io/allroads_public_assets/data/overture-tiles/2026-12-16.0/road/713_2795.json.gz | gunzip
 ```
 
 See [processing.md](processing.md) for the fields and the processing steps.
